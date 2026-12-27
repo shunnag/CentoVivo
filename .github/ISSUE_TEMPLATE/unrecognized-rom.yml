@@ -1,0 +1,74 @@
+name: Unrecognized ROM / Variant Report
+description: Report an unrecognized S-YXG or MU2000 ROM revision using CentoVivo's privacy-safe metadata report (0 ROM bytes).
+title: "[ROM Report] "
+labels:
+  - rom-report
+  - triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### ⚠️ IMPORTANT — DO NOT ATTACH COPYRIGHTED FILES / 重要 — 著作物ファイルを添付しないでください
+
+        - **NEVER** attach `.rom`, `.bin`, `.tbl`, `.vxd`, `.dll`, `.sys`, `.drv`, `.exe`, `.cab`, `.iso`, `.zip`, or `.mid` files to this issue.
+        - **ROM・`.tbl`・`.vxd`・`.dll`・`.sys`・`.bin`・インストーラー本体は絶対に添付しないでください。** 添付された場合は即座に削除されます。
+        - Use CentoVivo's built-in **Copy Report (レポートをコピー)** button, which exports **only** file name, size, SHA-256 hash, first 16 header bytes, and a sanitized path (**0 ROM bytes**).
+
+  - type: input
+    id: app_version
+    attributes:
+      label: CentoVivo Version & Build Signature / バージョン・ビルド署名
+      description: Found in the copied report header or CentoVivo → About CentoVivo.
+      placeholder: "e.g., 1.0.0 (Build Signature: a1b2c3d4e5f67890)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: rom_family
+    attributes:
+      label: Sound Source Family / 音源ファミリ
+      options:
+        - Yamaha S-YXG Series (.tbl / .vxd / .sys / .dll / installer)
+        - Yamaha MU2000 / MU2000EX Hardware ROM (self-dumped IC24/IC25/IC49-IC54)
+        - Both S-YXG and MU2000
+        - Unknown / Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: report_markdown
+    attributes:
+      label: Pasted Privacy-Safe Markdown Report / コピーした Markdown レポート
+      description: Paste the exact output from CentoVivo's "Copy Report" button below.
+      placeholder: |
+        # CentoVivo Unrecognized ROM / Variant Report
+
+        - **App Version**: `1.0.0`
+        - **Build Signature**: `...`
+        - **Detected Candidates**: 1
+        - **Privacy**: Metadata, size, SHA-256, and first 16 header bytes only — **0 ROM bytes** and no personal user directory names included.
+
+        | # | File | Size (bytes) | Family | Role Hint | Reason | SHA-256 | Header (16B) | Path |
+        |---:|---|---:|---|---|---|---|---|---|
+        | 1 | `...` | ... | `syxg` | ... | `unknownChecksum` | `...` | `...` | `~/...` |
+    validations:
+      required: true
+
+  - type: textarea
+    id: source_context
+    attributes:
+      label: Source Edition / Media Details (Optional) / メディア・製品版情報（任意）
+      description: Region/language edition, retail vs. OEM bundle, installer version, or hardware firmware version (do NOT include serial numbers or personal info).
+      placeholder: "e.g., S-YXG100plus Retail CD-ROM (English, v1.xx), or MU2000EX Firmware v1.xx self-dumped from owned unit."
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Compliance Confirmation / 確認事項
+      options:
+        - label: I confirm that I have NOT attached any ROM, `.tbl`, `.vxd`, `.dll`, `.sys`, `.bin`, `.exe`, `.cab`, or copyrighted MIDI files. / 著作物バイナリ（ROM・DLL・VXD・SYS・TBL・BIN 等）を一切添付していないことを確認しました。
+          required: true
+        - label: I confirm that the reported metadata was generated from software I legally own or hardware I personally own. / 正規所有ソフトウェアまたは自己所有実機から生成されたメタデータであることを確認しました。
+          required: true

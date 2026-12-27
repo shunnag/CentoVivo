@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Download Latest Release / 最新版ダウンロード
+    url: https://github.com/shunnag/CentoVivo/releases/latest
+    about: Download the latest signed & notarized CentoVivo macOS DMG.
+  - name: Installation Guide (日本語)
+    url: https://github.com/shunnag/CentoVivo/blob/main/INSTALL.md
+    about: インストール・音源導入・DAW プラグイン・Sparkle 自動アップデート手順
+  - name: Installation Guide (English)
+    url: https://github.com/shunnag/CentoVivo/blob/main/INSTALL.en.md
+    about: Installation, sound source import, DAW plugins, and Sparkle auto-update guide.

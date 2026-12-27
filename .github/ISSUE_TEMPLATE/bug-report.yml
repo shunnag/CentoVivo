@@ -1,0 +1,117 @@
+name: Bug Report
+description: Report a bug, crash, audio glitch, or DAW compatibility issue in CentoVivo.
+title: "[Bug] "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting an issue in **CentoVivo**!
+        - Please check [`INSTALL.md`](https://github.com/shunnag/CentoVivo/blob/main/INSTALL.md) / [`INSTALL.en.md`](https://github.com/shunnag/CentoVivo/blob/main/INSTALL.en.md) first.
+        - **Do NOT attach copyrighted Yamaha ROM files (`.tbl`, `.vxd`, `.dll`, `.sys`, `.bin`) or commercial MIDI files.**
+
+  - type: input
+    id: centovivo_version
+    attributes:
+      label: CentoVivo Version & Build / CentoVivo バージョン
+      description: Check CentoVivo → About CentoVivo (and whether installed from DMG or updated via Sparkle).
+      placeholder: "e.g., 1.0.0 (202612271800)"
+    validations:
+      required: true
+
+  - type: input
+    id: macos_version
+    attributes:
+      label: macOS Version / macOS バージョン
+      description: Run `sw_vers` or check Apple Menu → About This Mac.
+      placeholder: "e.g., macOS 27.3 (27D...)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: apple_silicon_model
+    attributes:
+      label: Apple Silicon Model / Apple Silicon モデル
+      options:
+        - Apple M1 / M1 Pro / M1 Max / M1 Ultra
+        - Apple M2 / M2 Pro / M2 Max / M2 Ultra
+        - Apple M3 / M3 Pro / M3 Max / M3 Ultra
+        - Apple M4 / M4 Pro / M4 Max / M4 Ultra
+        - Apple M5 / M5 Pro / M5 Max / M5 Ultra
+        - Apple M6 / M6 Pro / M6 Max / M6 Ultra
+        - Other Apple Silicon
+    validations:
+      required: true
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected Component / 該当コンポーネント
+      options:
+        - Standalone App (CentoVivo.app)
+        - Audio Unit v3 (CentoVivoAU.appex)
+        - Audio Unit v2 (CentoVivo.component)
+        - VST3 Plugin (CentoVivo.vst3)
+        - CoreMIDI Virtual Port ("CentoVivo")
+        - Asset Import / AssetVault
+        - Sparkle Updater / Plugin Version Guard
+    validations:
+      required: true
+
+  - type: input
+    id: daw_host
+    attributes:
+      label: DAW Host & Version (if using a plugin) / 使用 DAW とバージョン（プラグイン使用時）
+      placeholder: "e.g., Logic Pro 11.x, Ableton Live 12.x, Cubase 14, Reaper 7.x, or Standalone"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: synth_profile
+    attributes:
+      label: Active Synth Profile / 使用プロファイル
+      options:
+        - CentoVivo Ultimate XG
+        - MU2000 EX + VL/SG
+        - Ultimate Hybrid
+        - S-YXG100PVL
+        - S-YXG100plus
+        - S-YXG2006LE
+        - S-YXG50 VSTi
+        - S-YXG50 WDM
+        - S-YXG70
+        - S-YG20
+        - First-Run Setup / N/A
+    validations:
+      required: false
+
+  - type: textarea
+    id: repro_steps
+    attributes:
+      label: Steps to Reproduce / 再現手順
+      placeholder: |
+        1. Launch CentoVivo (or load CentoVivo in DAW)...
+        2. Select profile / play MIDI...
+        3. Observe issue...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_vs_actual
+    attributes:
+      label: Expected vs. Actual Behavior / 期待される動作と実際の動作
+      placeholder: |
+        - **Expected**: ...
+        - **Actual**: ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / Crash Report / `auval` Output (Optional) / ログ・クラッシュレポート（任意）
+      description: Paste relevant macOS crash log snippets or `auval` / `--vault-status` output (sanitize any personal paths).
+      render: shell
+    validations:
+      required: false
