@@ -9,7 +9,7 @@ Copyright (c) 2026 soba.dev / CentoVivo Author(s). All Rights Reserved.
 Subject to the terms of this License, you are granted a free, non-exclusive, revocable, worldwide license to:
 
 1. **Download and use** official, unmodified binary releases of **CentoVivo** (`CentoVivo.app`, `CentoVivoAU.appex`, `CentoVivo.component`, `CentoVivo.vst3`, and release `.dmg` images) distributed via [`https://github.com/shunnag/CentoVivo/releases`](https://github.com/shunnag/CentoVivo/releases) for personal, educational, and musical production use on Apple Silicon macOS systems.
-2. **Redistribute unmodified official release archives** (complete `.dmg` together with `INSTALL.md`, `INSTALL.en.md`, `LICENSE.md`, and `THIRD_PARTY_NOTICES.md`) free of charge, provided that no fee is charged, no binaries or code signatures are altered, no copyrighted Yamaha ROMs or third-party assets are bundled with the archive, and original copyright and attribution notices remain intact.
+2. **Redistribute unmodified official release archives** (the unmodified official `.dmg` disk image accompanied by `LICENSE.md` and `THIRD_PARTY_NOTICES.md`) free of charge, provided that no fee is charged, no binaries or code signatures are altered, no copyrighted Yamaha ROMs or third-party assets are bundled with the archive, and original copyright and attribution notices remain intact.
 
 ## 2. Restrictions
 
@@ -27,7 +27,7 @@ CentoVivo distributes **zero** copyrighted Yamaha ROMs, firmware images, wavefor
 
 ## 4. Third-Party Open-Source Components
 
-CentoVivo incorporates open-source software licensed under permissive licenses (BSD 3-Clause, MIT, BSD 2-Clause, and zlib), including `tarboh/S-MU2000`, individual BSD-3-Clause MAME device implementations, and `sparkle-project/Sparkle`. Nothing in this License restricts any rights granted to you under those respective open-source licenses. Full copyright notices and verbatim license texts are provided in **[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)**.
+CentoVivo incorporates open-source software licensed under permissive licenses (BSD 3-Clause, MIT, BSD 2-Clause, and zlib), including `tarboh/S-MU2000`, individual BSD-3-Clause MAME device implementations, and `sparkle-project/Sparkle` (`2.11.1`). Nothing in this License restricts any rights granted to you under those respective open-source licenses. Full copyright notices and verbatim license texts are provided in **[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)**.
 
 ## 5. Trademarks & Non-Affiliation Disclaimer
 

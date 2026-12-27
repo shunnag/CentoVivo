@@ -4,8 +4,8 @@
 > Downloads (Latest Releases): [https://github.com/shunnag/CentoVivo/releases](https://github.com/shunnag/CentoVivo/releases)  
 > Bug Reports & Unrecognized ROM Reports (Issues): [https://github.com/shunnag/CentoVivo/issues](https://github.com/shunnag/CentoVivo/issues)
 
-**CentoVivo** (`dev.soba.CentoVivo`) is an Apple Silicon native XG / Poly-VL / Multi-SG synthesizer workstation and DAW plugin suite for macOS.  
-Download `CentoVivo-<version>-arm64.dmg` from [GitHub Releases](https://github.com/shunnag/CentoVivo/releases), open it, and **drag `CentoVivo.app` into `Applications`**.
+**CentoVivo** (`dev.soba.CentoVivo`) is an Apple Silicon native XG / Poly-VL / Multi-SG / MU2000 synthesizer workstation and DAW plugin suite for macOS.  
+Download the Apple-notarized `CentoVivo-<version>-arm64.dmg` from [GitHub Releases](https://github.com/shunnag/CentoVivo/releases), open it, and **drag `CentoVivo.app` into `Applications`**.
 
 ---
 
@@ -18,9 +18,10 @@ Download `CentoVivo-<version>-arm64.dmg` from [GitHub Releases](https://github.c
 | **Disk Space** | ~100 MB for the app & embedded plugins + 50–150 MB recommended for imported sound assets |
 | **DAW Plugin Formats** | Audio Unit v3 (`.appex`), Audio Unit v2 (`.component`), VST3 (`.vst3`) |
 | **Languages** | Japanese, English, Simplified Chinese, Traditional Chinese, Korean, German, French, Spanish |
-| **Automatic Updates** | Built-in Sparkle 2 updater (Ed25519 signature verification + Apple notarized releases) |
+| **Signing & Notarization** | Apple Developer ID signed, Apple notarized (`Notarized Developer ID`) & stapled |
+| **Automatic Updates** | Built-in Sparkle 2 (`2.11.1`) updater with Ed25519 signature verification |
 
-> **Zero-ROM Clean Distribution**: Neither `CentoVivo.app` nor any bundled plugin ships with a single byte of copyrighted Yamaha ROMs or Yamaha sample MIDI files. On first launch, you import your own licensed Yamaha S-YXG installers and/or self-dumped MU2000 / MU2000EX hardware ROMs to unlock each matching synthesis engine locally. See [`LICENSE.md`](LICENSE.md) for binary usage terms and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for open-source licenses and trademark disclaimers.
+> **Zero-ROM Clean Distribution**: Neither `CentoVivo.app` nor any bundled plugin ships with a single byte of copyrighted Yamaha ROMs or Yamaha sample MIDI files. On first launch, you import your own licensed Yamaha S-YXG installers and/or self-dumped MU2000 / MU2000EX hardware ROMs to unlock each matching synthesis engine locally. See [`LICENSE.md`](https://github.com/shunnag/CentoVivo/blob/main/LICENSE.md) for binary usage terms and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for open-source licenses and trademark disclaimers.
 
 ---
 
@@ -39,38 +40,31 @@ shasum -a 256 -c CentoVivo-1.0.0-arm64.dmg.sha256
 ### Step 2: Mount & Drag to Applications
 
 1. Double-click **`CentoVivo-<version>-arm64.dmg`**.
-2. Drag **`CentoVivo.app`** onto the **`Applications`** folder shortcut inside the DMG window.
+2. The disk image contains only two items: **`CentoVivo.app`** and the **`Applications`** folder shortcut. Drag **`CentoVivo.app`** onto **`Applications`**.
 3. Eject the **CentoVivo** disk image once copying finishes.
 
-> **100% Self-Contained App Bundle**: In addition to the embedded AUv3 extension (`Contents/PlugIns/CentoVivoAU.appex`), `CentoVivo.app` bundles signed copies of `CentoVivo.component` (AUv2) and `CentoVivo.vst3` (VST3) inside `Contents/Resources/DAWPlugIns/`. Even after ejecting the DMG, 1-click DAW plugin installation and updates inside **Settings → Plugins** work seamlessly.
+> **100% Self-Contained App Bundle**: In addition to the embedded **AUv3** extension (`Contents/PlugIns/CentoVivoAU.appex`), `CentoVivo.app` bundles signed copies of **AUv2** (`CentoVivo.component`) and **VST3** (`CentoVivo.vst3`) inside `Contents/Resources/DAWPlugIns/`. Even after ejecting the DMG, 1-click DAW plugin installation and updates inside **CentoVivo → Settings (`⌘,`) → Plugins** work seamlessly.
 
 ---
 
-## 3. First Launch, Code Signing & Gatekeeper
+## 3. First Launch, Code Signing & Apple Notarization
 
-### A. Official Developer ID Signed & Apple Notarized Releases
+Official releases of `CentoVivo-<version>-arm64.dmg` and `CentoVivo.app` (including all embedded AUv3 / AUv2 / VST3 plugins and `Sparkle.framework`) are **Developer ID signed, Apple notarized (`Notarized Developer ID`), and stapled**.
 
 - Double-click `/Applications/CentoVivo.app` to launch directly.
-- When macOS asks whether you are sure you want to open an app downloaded from the internet, click **Open**.
+- When macOS displays the standard prompt asking whether you want to open an app downloaded from the internet, click **Open**.
+- **No Gatekeeper bypass or quarantine-stripping (`xattr`) workaround is required.** If macOS ever warns that the app is damaged or from an unverified developer, do not bypass Gatekeeper — re-download the official DMG from [GitHub Releases](https://github.com/shunnag/CentoVivo/releases) and verify its SHA-256 checksum.
 
-### B. Pre-Release / Unnotarized Builds (Gatekeeper Prompt)
-
-If macOS Gatekeeper displays *"CentoVivo cannot be opened because the developer cannot be verified"*, use either option below:
-
-- **Option 1 (GUI — Recommended)**:
-  1. Right-click (or `Control`-click) `/Applications/CentoVivo.app` in Finder and choose **Open**.
-  2. If the dialog does not offer an **Open** button, dismiss it, open **System Settings → Privacy & Security**, scroll down, and click **Open Anyway**.
-- **Option 2 (Terminal — Clear Quarantine Attribute)**:
-  ```sh
-  xattr -dr com.apple.quarantine /Applications/CentoVivo.app
-  open /Applications/CentoVivo.app
-  ```
-
-### Verify Code Signature (Optional)
+### Verify Code Signature & Notarization (Optional)
 
 ```sh
 codesign --verify --deep --strict --verbose=2 /Applications/CentoVivo.app
-codesign -dvv /Applications/CentoVivo.app
+xcrun stapler validate /Applications/CentoVivo.app
+spctl -a -t exec -vv /Applications/CentoVivo.app
+# source=Notarized Developer ID
+
+spctl -a -t open --context context:primary-signature -vv CentoVivo-1.0.0-arm64.dmg
+# source=Notarized Developer ID
 ```
 
 ---
@@ -93,7 +87,7 @@ When no sound assets have been imported yet, CentoVivo opens on the **Welcome to
 
 If your regional/OEM installer or hardware ROM dump contains a revision not yet in CentoVivo's SHA-256 catalog, CentoVivo opens the **Unrecognized ROM Variant Detected** report sheet:
 
-1. Click **Copy Report** (or open a **GitHub Issue** directly).
+1. Click **Copy Report** (or **Report on GitHub**).
 2. Open the **Unrecognized ROM / Variant Report** issue form at [https://github.com/shunnag/CentoVivo/issues](https://github.com/shunnag/CentoVivo/issues) and paste the copied Markdown report.
 3. **Privacy & Copyright Guarantee**:
    - The report contains **only** file name, byte size, estimated family/role hint, reason code, SHA-256 hash, the first 16 header bytes (hex), and a sanitized relative path (`~/`).
@@ -119,14 +113,19 @@ If your regional/OEM installer or hardware ROM dump contains a revision not yet 
 
 ## 5. Installing DAW Plugins & Using Virtual MIDI
 
-### 1-Click Install from Inside CentoVivo (Recommended)
+All three DAW plugin formats are bundled inside `CentoVivo.app` — no separate downloads are required:
 
-1. Launch `/Applications/CentoVivo.app` and open **Settings (`⌘,`) → Plugins**.
+- **AUv3 (`CentoVivoAU.appex`)**: Embedded in `CentoVivo.app/Contents/PlugIns/` and activates automatically once `/Applications/CentoVivo.app` is installed and launched.
+- **AUv2 (`CentoVivo.component`) & VST3 (`CentoVivo.vst3`)**: Embedded as signed bundles inside `CentoVivo.app/Contents/Resources/DAWPlugIns/` and installed/updated into `~/Library/Audio/Plug-Ins/` in **1 click** from inside CentoVivo.
+
+### 1-Click AUv2 / VST3 Install from Inside CentoVivo (Recommended)
+
+1. Launch `/Applications/CentoVivo.app` and open **`CentoVivo → Settings (⌘,) → Plugins`**.
 2. Click **Install** (or **Update Plugins** when an update is available).
-3. CentoVivo installs and registers all three plugin formats directly from its self-contained app bundle:
-   - **AUv3** (`CentoVivoAU.appex`): Registered via `pluginkit` (App Sandbox compliant with shared AssetVault access)
+3. CentoVivo installs and refreshes all plugin registrations directly from its self-contained app bundle:
    - **AUv2** (`CentoVivo.component`): Copied to `~/Library/Audio/Plug-Ins/Components/CentoVivo.component`
    - **VST3** (`CentoVivo.vst3`): Copied to `~/Library/Audio/Plug-Ins/VST3/CentoVivo.vst3`
+   - **AUv3** (`CentoVivoAU.appex`): Refreshes `pluginkit` registration (App Sandbox compliant with shared AssetVault access)
 
 > **CLI Equivalent**:
 > ```sh
@@ -164,7 +163,7 @@ pluginkit -m -v -i dev.soba.CentoVivo.AUv3
 
 ## 6. Automatic Updates (Sparkle 2) & Plugin Version Guard
 
-CentoVivo includes the **Sparkle 2** automatic updater, verifying Ed25519 cryptographic signatures and Apple Developer ID code signing against the official appcast feed (`https://github.com/shunnag/CentoVivo/releases/latest/download/appcast.xml`).
+CentoVivo includes the **Sparkle 2 (`2.11.1`)** automatic updater, verifying Ed25519 cryptographic signatures and Apple Developer ID code signing against the official appcast feed (`https://github.com/shunnag/CentoVivo/releases/latest/download/appcast.xml`).
 
 ### Checking for Updates
 
@@ -178,7 +177,7 @@ When Sparkle 2 (or a newer DMG drag-and-drop) updates `/Applications/CentoVivo.a
 | Plugin Format | Update Behavior | How It Works |
 |---|---|---|
 | **AUv3** (`CentoVivoAU.appex`) | **Automatic** | Embedded inside `CentoVivo.app/Contents/PlugIns/`, so AUv3 updates automatically with the app. |
-| **AUv2** (`CentoVivo.component`) & **VST3** (`CentoVivo.vst3`) | **Auto-detected on next launch → 1-click update** | Installed in `~/Library/Audio/Plug-Ins/`. On the next launch, CentoVivo's built-in **plugin version guard** compares each installed plugin's `CentoVivoBuildSignature` and executable SHA-256 against the newly embedded copies inside `CentoVivo.app`. If outdated plugins are detected, a top banner (**Plugins need update**) lets you update AUv2 and VST3 (and refresh AUv3 registration) in **1 click**. |
+| **AUv2** (`CentoVivo.component`) & **VST3** (`CentoVivo.vst3`) | **Auto-detected on next launch → 1-click update** | Installed in `~/Library/Audio/Plug-Ins/`. On the next launch, CentoVivo's built-in **plugin version guard** compares each installed plugin's `CentoVivoBuildSignature` and executable SHA-256 against the newly embedded copies inside `CentoVivo.app`. If outdated plugins are detected, a top banner (**Plugins need update**) lets you update AUv2 and VST3 (and refresh AUv3 registration) in **1 click** (also available anytime in **Settings (`⌘,`) → Plugins**). |
 
 ---
 
@@ -217,5 +216,5 @@ When Sparkle 2 (or a newer DMG drag-and-drop) updates `/Applications/CentoVivo.a
 ### Support & Legal Notices
 
 - **Issues & Unrecognized ROM Reports**: [https://github.com/shunnag/CentoVivo/issues](https://github.com/shunnag/CentoVivo/issues)
-- **License & Terms of Use**: [`LICENSE.md`](LICENSE.md)
+- **License & Terms of Use**: [`LICENSE.md`](https://github.com/shunnag/CentoVivo/blob/main/LICENSE.md)
 - **Third-Party Open-Source Licenses & Trademarks**: [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)

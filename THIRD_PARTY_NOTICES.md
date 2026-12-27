@@ -3,8 +3,8 @@
 **CentoVivo** (`dev.soba.CentoVivo`) incorporates the permissive open-source software components listed below.
 
 > **Zero-ROM & Clean-Room Audit Notice**
-> - **Zero copyrighted Yamaha assets**: Neither the CentoVivo repository nor any distributed binary (`CentoVivo.app`, `CentoVivoAU.appex`, `CentoVivo.component`, `CentoVivo.vst3`, or release `.dmg`) contains any Yamaha ROMs, firmware images, waveform tables (`.tbl`), drivers (`.vxd`/`.sys`/`.dll`), or copyrighted Yamaha sample MIDI files. All synthesizer ROM data must be supplied locally at runtime by the user from their own licensed software or self-dumped hardware unit.
-> - **Zero GPL / LGPL / AGPL code**: A full audit of all source modules (`CentoVivoCore`, `CentoVivoDSP`, `CentoVivoAUKit`, `CentoVivoApp`, `CentoVivoAUv3`, `CentoVivoAUComponent`, `CentoVivoVST3`, `CentoVivoVST3Bridge`, and `CentoVivoMU2000Core`) confirms **0 GPL / LGPL / AGPL files**. The VST3 plugin (`CentoVivoVST3`) is a clean-room C++17 implementation targeting the public Steinberg VST3 3.7+ binary ABI with zero external SDK code. All incorporated third-party components use permissive licenses (BSD-3-Clause, MIT, BSD-2-Clause, and zlib) documented verbatim below.
+> - **Zero copyrighted Yamaha assets**: Neither the CentoVivo distribution repository nor any distributed binary (`CentoVivo.app`, `CentoVivoAU.appex`, `CentoVivo.component`, `CentoVivo.vst3`, or release `.dmg`) contains any Yamaha ROMs, firmware images, waveform tables (`.tbl`), drivers (`.vxd`/`.sys`/`.dll`), or copyrighted Yamaha sample MIDI files. All synthesizer ROM data must be supplied locally at runtime by the user from their own licensed software or self-dumped hardware unit.
+> - **Zero GPL / LGPL / AGPL code**: A full audit of all CentoVivo modules (`CentoVivoCore`, `CentoVivoDSP`, `CentoVivoAUKit`, `CentoVivoApp`, `CentoVivoAUv3`, `CentoVivoAUComponent`, `CentoVivoVST3`, `CentoVivoVST3Bridge`, and `CentoVivoMU2000Core`) confirms **0 GPL / LGPL / AGPL files**. The VST3 plugin (`CentoVivoVST3`) is a clean-room C++17 implementation targeting the public Steinberg VST3 3.7+ binary ABI with zero external SDK code. All incorporated third-party components use permissive licenses (BSD-3-Clause, MIT, BSD-2-Clause, and zlib) documented verbatim below.
 
 ---
 
@@ -13,7 +13,7 @@
 - **Project**: [S-MU2000](https://github.com/tarboh/S-MU2000)
 - **Copyright**: `Copyright (c) 2026, tarboh` (Portions `Copyright (c) MAME contributors`)
 - **License**: BSD 3-Clause License
-- **Scope Used**: Headless MU2000 / MU2000EX tone-generator core (`centovivo-mac/Sources/CentoVivoMU2000Core/upstream/` — `mu2000.*`, `compat/*`, `dsp/*`, `xg/*`, `sampling.*`, `smartmedia.*`, `card_*`, `m2a.*`, `vboard*`, `lcdfont*`, `voice_lib.h`, `state.h`, `roms_dir.h`) adapted behind a C11 ABI in `CentoVivoMU2000Core`. All 150 source files in `CentoVivoMU2000Core` carry explicit `// license:BSD-3-Clause` headers. S-MU2000 GUI, VST3/CLAP/AU wrappers, Dear ImGui, and PortAudio are **not** included.
+- **Scope Used**: Headless MU2000 / MU2000EX tone-generator core components (`mu2000`, `compat`, `dsp`, `xg`, `sampling`, `smartmedia`, `card_*`, `m2a`, `vboard`, `lcdfont`, `voice_lib`, `state`, and `roms_dir`) adapted behind an internal C11 ABI in the `CentoVivoMU2000Core` module. All incorporated files carry explicit `// license:BSD-3-Clause` headers. S-MU2000 GUI, VST3/CLAP/AU wrappers, Dear ImGui, and PortAudio are **not** included.
 
 ```text
 BSD 3-Clause License
@@ -51,17 +51,17 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ## 2. MAME Individual Device Implementations (`mamedev/mame`, BSD-3-Clause files via S-MU2000)
 
-- **Project**: [MAME](https://github.com/mamedev/mame) — individual BSD-3-Clause device source files incorporated via S-MU2000 (derived from MAME 0.289, commit `1fb001f9`, with modifications marked `S-MU2000:` and Apple platform JIT guards).
+- **Project**: [MAME](https://github.com/mamedev/mame) — individual BSD-3-Clause device implementations incorporated via S-MU2000 into the `CentoVivoMU2000Core` module (derived from MAME 0.289, commit `1fb001f9`, with modifications marked `S-MU2000:` and Apple platform JIT guards).
 - **License**: BSD 3-Clause License (every incorporated file carries an explicit `// license:BSD-3-Clause` header; **no** GPL-licensed MAME core or framework code is linked or included).
-- **Audited Per-File Copyright Holders** (`centovivo-mac/Sources/CentoVivoMU2000Core/upstream/mame/`):
-  - `mame/sound/swp30.cpp`, `mame/sound/swp30.h` — Copyright (c) Olivier Galibert
-  - `mame/cpu/sh7042.cpp`, `mame/cpu/sh7042.h`, `mame/cpu/sh7042_map.hxx` — Copyright (c) Olivier Galibert
-  - `mame/cpu/sh_adc.*`, `sh_bsc.*`, `sh_cmt.*`, `sh_dmac.*`, `sh_intc.*`, `sh_mtu.*`, `sh_port.*`, `sh_sci.*` — Copyright (c) Olivier Galibert
-  - `mame/machine/sci4.cpp`, `mame/machine/sci4.h` — Copyright (c) Olivier Galibert
-  - `mame/cpu/sh.cpp`, `mame/cpu/sh.h` — Copyright (c) David Haywood
-  - `mame/cpu/sh2.h` — Copyright (c) Juergen Buchmueller
-  - `mame/cpu/sh2.cpp` — Copyright (c) Juergen Buchmueller, R. Belmont
-  - `mame/video/hd44780.cpp`, `mame/video/hd44780.h` — Copyright (c) Sandro Ronco
+- **Audited Per-Component Copyright Holders** (upstream MAME device components in `CentoVivoMU2000Core`):
+  - `sound/swp30` (Yamaha SWP30 AWM2/DSP sound device) — Copyright (c) Olivier Galibert
+  - `cpu/sh7042` (`sh7042`, `sh7042_map`) — Copyright (c) Olivier Galibert
+  - `cpu/sh_*` (`sh_adc`, `sh_bsc`, `sh_cmt`, `sh_dmac`, `sh_intc`, `sh_mtu`, `sh_port`, `sh_sci`) — Copyright (c) Olivier Galibert
+  - `machine/sci4` — Copyright (c) Olivier Galibert
+  - `cpu/sh` — Copyright (c) David Haywood
+  - `cpu/sh2` (header) — Copyright (c) Juergen Buchmueller
+  - `cpu/sh2` (implementation) — Copyright (c) Juergen Buchmueller, R. Belmont
+  - `video/hd44780` (HD44780 LCD controller) — Copyright (c) Sandro Ronco
 
 ```text
 BSD 3-Clause License
@@ -96,9 +96,10 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ---
 
-## 3. Sparkle 2 (`sparkle-project/Sparkle`)
+## 3. Sparkle 2.11.1 (`sparkle-project/Sparkle`)
 
 - **Project**: [Sparkle](https://github.com/sparkle-project/Sparkle) ([sparkle-project.org](https://sparkle-project.org/))
+- **Version**: **`2.11.1`** (pinned)
 - **License**: MIT License (with permissive external licenses reproduced below)
 - **Scope Used**: macOS automatic software update framework (`Sparkle.framework` embedded in `CentoVivo.app`) providing Ed25519-verified appcast update checks and installation.
 

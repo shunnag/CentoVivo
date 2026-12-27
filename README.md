@@ -1,7 +1,7 @@
 # CentoVivo
 
 [![Download Latest Release](https://img.shields.io/github/v/release/shunnag/CentoVivo?label=Download%20Latest&style=for-the-badge&color=0066cc)](https://github.com/shunnag/CentoVivo/releases/latest)
-[![Platform](https://img.shields.io/badge/macOS-27.3%2B%20Apple%20Silicon-black?style=for-the-badge&logo=apple)](#system-requirements--%E5%8B%95%E4%BD%9C%E7%92%B0%E5%A2%83)
+[![Platform](https://img.shields.io/badge/macOS-27.3%2B%20Apple%20Silicon-black?style=for-the-badge&logo=apple)](#system-requirements)
 [![Zero-ROM](https://img.shields.io/badge/Distribution-Zero--ROM%20Clean-2ea043?style=for-the-badge)](#zero-rom-policy--legal-disclaimer)
 
 > **日本語** | [English](#english)
@@ -12,18 +12,17 @@
 
 **CentoVivo** (`dev.soba.CentoVivo`) は、Apple Silicon 搭載 Mac（**macOS 27.3 以降**）向けにゼロから設計・実装されたネイティブ **XG / Poly-VL / Multi-SG / MU2000** 統合シンセサイザー＆ DAW プラグインスイートです。
 
-このリポジトリ（`shunnag/CentoVivo`）は **公式バイナリ配布（Releases）・ユーザーマニュアル・不具合／未確認 ROM 報告（Issues）・Sparkle 2 自動アップデート配信** のための公開配布リポジトリです（ソースコードはプライベートリポジトリで管理されています）。
+このリポジトリ（`shunnag/CentoVivo`）は **Apple 公証済みバイナリ配布（Releases）・ユーザーマニュアル・不具合／未確認 ROM 報告（Issues）・Sparkle 2 自動アップデート配信** のための公開配布リポジトリです（ソースコードはプライベートリポジトリで管理されています）。
 
 ### 主な特徴
 
 - **スタンドアロン XG ワークステーション (`CentoVivo.app`)**: バックライト XG マスター LCD、リアルタイム 16 パートマトリクス、SMF/RMI プレイヤー、32-bit Float WAV 書き出し、メニューバー常駐モードを搭載。
-- **全 3 形式の DAW プラグインを自己完結同梱**:
-  - **Audio Unit v3** (`CentoVivoAU.appex` — Logic Pro / GarageBand / MainStage 対応)
-  - **Audio Unit v2** (`CentoVivo.component` — `Soba: CentoVivo`)
-  - **VST3** (`CentoVivo.vst3` — ベンダー `soba.dev`、Cubase / Ableton Live / Studio One / Reaper 等対応)
+- **全 3 形式の DAW プラグインをアプリに自己完結同梱**:
+  - **Audio Unit v3** (`CentoVivoAU.appex` — Logic Pro / GarageBand / MainStage 対応): `CentoVivo.app` を配置して起動するだけで自動的に有効化されます。
+  - **Audio Unit v2** (`CentoVivo.component` — `Soba: CentoVivo`) ＆ **VST3** (`CentoVivo.vst3` — ベンダー `soba.dev`、Cubase / Ableton Live / Studio One / Reaper 等対応): `CentoVivo.app` 内に署名済みで同梱されており、**`CentoVivo → 設定 (⌘,) → プラグイン`** からワンクリックで導入・更新できます。
   - **CoreMIDI 仮想ポート (`CentoVivo`)**: 外部 MIDI プレイヤーや DOSBox / ScummVM 等から最大 64 パート（Port A–D）で使用可能。
 - **最大 10 プロファイルを自動解放**: お手持ちの正規 Yamaha S-YXG インストーラー（S-YXG100PVL / S-YXG100plus / S-YXG2006LE / S-YXG50 / S-YXG70 / S-YG20 等）や自己吸い出し MU2000 / MU2000EX 実機 ROM をローカルで取り込むことで、`CentoVivo Ultimate XG`・`MU2000 EX + VL/SG`・`究極ハイブリッド` 等の全プロファイルが自動解放されます。
-- **Sparkle 2 自動アップデート内蔵**: メニューバーの **CentoVivo → アップデートを確認…** または **設定 (`⌘,`)** から Ed25519 署名検証済みの自動アップデートを受信できます。**AUv3** はアプリ本体と同時に自動更新され、**AUv2 / VST3** は次回起動時のプラグインバージョンガードによりワンクリックで最新版へ更新できます。
+- **Developer ID 署名・Apple 公証済み ＆ Sparkle 2 自動アップデート内蔵**: 公式 DMG は Apple 公証済み（`Notarized Developer ID`）のため、Gatekeeper を迂回せずそのまま起動できます。メニューバーの **CentoVivo → アップデートを確認…** または **設定 (`⌘,`)** から Ed25519 署名検証済みの自動アップデートを受信できます。**AUv3** はアプリ本体と同時に自動更新され、**AUv2 / VST3** は次回起動時のプラグインバージョンガードによりワンクリックで最新版へ更新できます。
 
 ### 動作環境
 
@@ -37,11 +36,11 @@
 ### クイックスタート
 
 1. **[GitHub Releases（最新版）](https://github.com/shunnag/CentoVivo/releases/latest)** から `CentoVivo-<version>-arm64.dmg` をダウンロードします。
-2. DMG を開き、**`CentoVivo.app`** を **`Applications`** フォルダへドラッグ＆ドロップします。
-3. CentoVivo を起動し、初回セットアップ画面でお手持ちの正規 S-YXG インストーラーまたは自己吸い出し MU2000 ROM を含むフォルダを指定します。
-4. DAW で使う場合は **設定 (`⌘,`) → プラグイン → インストール** をワンクリックします。
+2. DMG を開き（**`CentoVivo.app`** と **`Applications`** ショートカットのみのクリーン構成）、**`CentoVivo.app`** を **`Applications`** フォルダへドラッグ＆ドロップします。
+3. CentoVivo を起動し（Apple 公証済みのため通常どおり開けます）、初回セットアップ画面でお手持ちの正規 S-YXG インストーラーまたは自己吸い出し MU2000 ROM を含むフォルダを指定します。
+4. DAW で使う場合、**AUv3** はそのまま自動有効化されます。**AUv2 / VST3** を導入するには **CentoVivo → 設定 (`⌘,`) → プラグイン → インストール** をワンクリックします。
 
-詳しい手順・トラブルシューティングは **[`INSTALL.md`（日本語インストールガイド）](INSTALL.md)** をご覧ください。
+詳しい手順・検証方法・トラブルシューティングは **[`INSTALL.md`（日本語インストールガイド）](INSTALL.md)** をご覧ください。
 
 ### 未確認 ROM の報告 ＆ 不具合報告
 
@@ -56,18 +55,19 @@
 
 **CentoVivo** (`dev.soba.CentoVivo`) is an Apple Silicon native **XG / Poly-VL / Multi-SG / MU2000** synthesizer workstation and DAW plugin suite built for **macOS 27.3 or later**.
 
-This repository (`shunnag/CentoVivo`) is the official public distribution hub for **signed macOS binary releases, installation manuals, Sparkle 2 automatic updates, and community issue tracking** (the application source code is maintained in a private repository).
+This repository (`shunnag/CentoVivo`) is the official public distribution hub for **Developer ID signed & Apple-notarized macOS binary releases, installation manuals, Sparkle 2 automatic updates, and community issue tracking** (the application source code is maintained separately in a private repository).
 
 ### Highlights
 
 - **Standalone XG Workstation (`CentoVivo.app`)**: Backlit XG master LCD, real-time 16-part matrix, SMF/RMI player, 32-bit float WAV offline rendering, and optional Menu Bar resident mode.
 - **Self-Contained DAW Plugin Suite**:
-  - **Audio Unit v3** (`CentoVivoAU.appex` — Logic Pro, GarageBand, MainStage)
-  - **Audio Unit v2** (`CentoVivo.component` — `Soba: CentoVivo`)
-  - **VST3** (`CentoVivo.vst3` — Vendor `soba.dev`, Cubase, Ableton Live, Studio One, Reaper, etc.)
+  - **Audio Unit v3** (`CentoVivoAU.appex` — Logic Pro, GarageBand, MainStage): Activates automatically from `CentoVivo.app`.
+  - **Audio Unit v2** (`CentoVivo.component` — `Soba: CentoVivo`) & **VST3** (`CentoVivo.vst3` — Vendor `soba.dev`, Cubase, Ableton Live, Studio One, Reaper, etc.): Embedded inside `CentoVivo.app` and installed/updated in **1 click** from **`CentoVivo → Settings (⌘,) → Plugins`**.
   - **CoreMIDI Virtual Port (`CentoVivo`)**: Up to 64 parts (Ports A–D) for external MIDI players, DOSBox, ScummVM, and hardware controllers.
 - **Automatic Local Sound Unlock (Up to 10 Profiles)**: Import your own licensed Yamaha S-YXG installers and/or self-dumped MU2000 / MU2000EX hardware ROMs locally to unlock matching synthesis engines, including `CentoVivo Ultimate XG`, `MU2000 EX + VL/SG`, and `Ultimate Hybrid`.
-- **Built-in Sparkle 2 Auto-Updates**: Check via **CentoVivo → Check for Updates…** or enable automatic checks in **Settings (`⌘,`)**. Updates are cryptographically verified with Ed25519 signatures and Apple Developer ID notarization. **AUv3** updates automatically with `CentoVivo.app`, while **AUv2** and **VST3** are automatically detected on next launch and updated in **1 click** via the built-in plugin version guard.
+- **Developer ID Signed, Apple Notarized & Built-in Sparkle 2 Auto-Updates**: Official releases are Apple notarized (`Notarized Developer ID`) and open normally without bypassing Gatekeeper. Check for Ed25519-verified updates via **CentoVivo → Check for Updates…** or enable automatic checks in **Settings (`⌘,`)**. **AUv3** updates automatically with `CentoVivo.app`, while **AUv2** and **VST3** are automatically detected on next launch and updated in **1 click** via the built-in plugin version guard.
+
+<a id="system-requirements"></a>
 
 ### System Requirements / 動作環境
 
@@ -81,11 +81,11 @@ This repository (`shunnag/CentoVivo`) is the official public distribution hub fo
 ### Quick Start
 
 1. Download `CentoVivo-<version>-arm64.dmg` from **[GitHub Releases (Latest)](https://github.com/shunnag/CentoVivo/releases/latest)**.
-2. Open the DMG and drag **`CentoVivo.app`** into **`Applications`**.
-3. Launch CentoVivo and select the folder containing your own licensed S-YXG installers and/or self-dumped MU2000 ROMs on the First-Run setup screen.
-4. For DAW use, open **Settings (`⌘,`) → Plugins** and click **Install**.
+2. Open the DMG (a clean 2-item disk image containing only **`CentoVivo.app`** and the **`Applications`** shortcut) and drag **`CentoVivo.app`** into **`Applications`**.
+3. Launch CentoVivo (Apple notarized — opens directly) and select the folder containing your own licensed S-YXG installers and/or self-dumped MU2000 ROMs on the First-Run setup screen.
+4. For DAW use, **AUv3** activates automatically from `CentoVivo.app`; to install **AUv2** and **VST3**, open **`CentoVivo → Settings (⌘,) → Plugins`** and click **Install**.
 
-For full instructions, Gatekeeper details, DAW setup, and uninstallation, see **[`INSTALL.en.md` (English Installation Guide)](INSTALL.en.md)**.
+For full instructions, verification commands, DAW setup, and uninstallation, see **[`INSTALL.en.md` (English Installation Guide)](INSTALL.en.md)**.
 
 ### Bug Reports & Unrecognized ROM Reports
 
@@ -101,7 +101,7 @@ For full instructions, Gatekeeper details, DAW setup, and uninstallation, see **
 
 - **Zero Copyrighted Assets Included**: No Yamaha ROMs, firmware images, waveform tables, Windows drivers, or copyrighted Yamaha sample MIDI files are included in this repository or in any distributed binary. You must provide your own legally obtained S-YXG installers or self-dumped MU2000 / MU2000EX hardware ROMs locally at runtime.
 - **Unofficial / Non-Affiliation**: CentoVivo is an independent, unofficial project and is **not** affiliated with, endorsed by, or supported by Yamaha Corporation, Steinberg Media Technologies GmbH, or Apple Inc. Yamaha, XG, MU2000, S-YXG, VST, Audio Units, Apple, and macOS are trademarks of their respective owners.
-- **Software Provided "AS IS"**: Distributed without warranty of any kind. See [`LICENSE.md`](LICENSE.md) for binary distribution terms and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for third-party open-source licenses (`tarboh/S-MU2000` BSD-3-Clause, MAME individual BSD-3-Clause device files, `sparkle-project/Sparkle` MIT + external licenses).
+- **Software Provided "AS IS"**: Distributed without warranty of any kind. See [`LICENSE.md`](LICENSE.md) for binary distribution terms and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for third-party open-source licenses (`tarboh/S-MU2000` BSD-3-Clause, MAME individual BSD-3-Clause device files, `sparkle-project/Sparkle 2.11.1` MIT + external licenses).
 
 ## Documentation Index / ドキュメント一覧
 
@@ -109,5 +109,5 @@ For full instructions, Gatekeeper details, DAW setup, and uninstallation, see **
 - [`INSTALL.en.md`](INSTALL.en.md) — English Installation, Updates & DAW Setup Guide
 - [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) — Third-Party Open-Source Licenses & Trademark Disclaimers
 - [`LICENSE.md`](LICENSE.md) — CentoVivo Binary Distribution License & Terms of Use
-- [Releases](https://github.com/shunnag/CentoVivo/releases) — Official Signed macOS Downloads
+- [Releases](https://github.com/shunnag/CentoVivo/releases) — Official Signed & Notarized macOS Downloads
 - [Issues](https://github.com/shunnag/CentoVivo/issues) — Bug Reports & Unrecognized ROM Reports

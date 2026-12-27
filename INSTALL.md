@@ -4,8 +4,8 @@
 > ダウンロード（最新版 Releases）: [https://github.com/shunnag/CentoVivo/releases](https://github.com/shunnag/CentoVivo/releases)  
 > 不具合報告・未確認 ROM 報告（Issues）: [https://github.com/shunnag/CentoVivo/issues](https://github.com/shunnag/CentoVivo/issues)
 
-**CentoVivo** (`dev.soba.CentoVivo`) は、Apple Silicon 搭載 Mac 向けのネイティブ XG / Poly-VL / Multi-SG 統合シンセサイザー＆ DAW プラグインスイートです。  
-[GitHub Releases](https://github.com/shunnag/CentoVivo/releases) から配布用ディスクイメージ（`CentoVivo-<version>-arm64.dmg`）をダウンロードし、**`CentoVivo.app` を `Applications` へドラッグ＆ドロップするだけ** でインストールが完了します。
+**CentoVivo** (`dev.soba.CentoVivo`) は、Apple Silicon 搭載 Mac 向けのネイティブ XG / Poly-VL / Multi-SG / MU2000 統合シンセサイザー＆ DAW プラグインスイートです。  
+[GitHub Releases](https://github.com/shunnag/CentoVivo/releases) から Apple 公証済みディスクイメージ（`CentoVivo-<version>-arm64.dmg`）をダウンロードし、**`CentoVivo.app` を `Applications` へドラッグ＆ドロップするだけ** でインストールが完了します。
 
 ---
 
@@ -18,9 +18,10 @@
 | **空き容量** | 約 100 MB（アプリ＋内蔵プラグイン）＋ 音源 Vault 用に 50〜150 MB 推奨 |
 | **DAW プラグイン形式** | Audio Unit v3 (`.appex`) / Audio Unit v2 (`.component`) / VST3 (`.vst3`) |
 | **対応言語** | 日本語・英語・簡体字中国語・繁体字中国語・韓国語・ドイツ語・フランス語・スペイン語 |
-| **自動アップデート** | Sparkle 2 内蔵（Ed25519 署名検証＋Apple 公証済み配布対応） |
+| **署名・公証** | Apple Developer ID 署名・Apple 公証（`Notarized Developer ID`）・チケットステープル済み |
+| **自動アップデート** | Sparkle 2（`2.11.1`）内蔵（Ed25519 署名検証対応） |
 
-> **ゼロ著作権配布ポリシー**: `CentoVivo.app` および同梱プラグインには、ヤマハ株式会社の著作権保護された ROM やサンプル MIDI は **1 バイトも含まれていません**。お手持ちの正規 S-YXG インストーラー、またはご自身が所有する実機 MU2000 / MU2000EX から吸い出した ROM データを初回起動時に取り込むことでシンセエンジンがアンロックされます。利用条件は [`LICENSE.md`](LICENSE.md)、サードパーティ OSS ライセンス一覧および商標表示は [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) をご覧ください。
+> **ゼロ著作権配布ポリシー**: `CentoVivo.app` および同梱プラグインには、ヤマハ株式会社の著作権保護された ROM やサンプル MIDI は **1 バイトも含まれていません**。お手持ちの正規 S-YXG インストーラー、またはご自身が所有する実機 MU2000 / MU2000EX から吸い出した ROM データを初回起動時に取り込むことでシンセエンジンがアンロックされます。利用条件は [`LICENSE.md`](https://github.com/shunnag/CentoVivo/blob/main/LICENSE.md)、サードパーティ OSS ライセンス一覧および商標表示は [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) をご覧ください。
 
 ---
 
@@ -39,38 +40,31 @@ shasum -a 256 -c CentoVivo-1.0.0-arm64.dmg.sha256
 ### ステップ 2: マウント＆ドラッグ＆ドロップ
 
 1. **`CentoVivo-<version>-arm64.dmg`** をダブルクリックして開きます。
-2. ウィンドウが開いたら、左側の **`CentoVivo.app`** を右側の **`Applications`** フォルダアイコンへドラッグ＆ドロップします。
+2. ウィンドウには **`CentoVivo.app`** と **`Applications`** ショートカットの 2 項目のみが表示されます。左側の **`CentoVivo.app`** を右側の **`Applications`** フォルダへドラッグ＆ドロップします。
 3. コピーが完了したら、Finder のサイドバーまたはデスクトップの **CentoVivo** ボリュームを取り出し（イジェクト）します。
 
-> **自己完結パッケージ**: `CentoVivo.app` の内部には AUv3 拡張 (`Contents/PlugIns/CentoVivoAU.appex`) に加え、署名済みの AUv2 (`CentoVivo.component`) および VST3 (`CentoVivo.vst3`) も `Contents/Resources/DAWPlugIns/` に同梱されています。**DMG を取り出した後でも**、アプリの設定画面からいつでもワンクリックで DAW プラグインを導入・更新できます。
+> **自己完結パッケージ**: `CentoVivo.app` の内部には **AUv3** 拡張 (`Contents/PlugIns/CentoVivoAU.appex`) に加え、署名済みの **AUv2** (`CentoVivo.component`) および **VST3** (`CentoVivo.vst3`) が `Contents/Resources/DAWPlugIns/` に同梱されています。**DMG を取り出した後でも**、アプリの設定画面からいつでもワンクリックで DAW プラグインを導入・更新できます。
 
 ---
 
-## 3. 初回起動とコード署名（Gatekeeper）について
+## 3. 初回起動と Apple 公証（Notarization）
 
-### A. Apple Developer ID 署名＋公証（Notarized）済み公式配布版の場合
+公式リリースとして配布される `CentoVivo-<version>-arm64.dmg` および `CentoVivo.app`（内蔵 AUv3 / AUv2 / VST3 / `Sparkle.framework` を含む）はすべて **Apple Developer ID 署名＋Apple 公証（`Notarized Developer ID`）＋公証チケットのステープル** が完了しています。
 
 - `/Applications/CentoVivo.app` を通常どおり **ダブルクリック** して起動できます。
-- 「インターネットからダウンロードされたアプリケーションです。開いてもよろしいですか？」と表示されたら **「開く」** をクリックしてください。
+- 初回起動時に macOS 標準の「インターネットからダウンロードされたアプリケーションです。開いてもよろしいですか？」という確認が表示されたら **「開く」** をクリックしてください。
+- **Gatekeeper の迂回操作や隔離属性（`com.apple.quarantine`）の解除は不要です。** 万一「開発元を確認できない」「破損している」などの警告が表示された場合は、Gatekeeper を迂回せず [公式 Releases](https://github.com/shunnag/CentoVivo/releases) から再ダウンロードし、SHA-256 チェックサムをご確認ください。
 
-### B. プレリリース／未公証ビルドで Gatekeeper 警告が表示される場合
-
-macOS Gatekeeper が「開発元を確認できないため開けません」と警告する場合は、以下の手順で許可できます。
-
-- **方法 1（GUI — 推奨）**:
-  1. Finder で `/Applications/CentoVivo.app` を **右クリック（または `Control`＋クリック）→「開く」** を選択します。
-  2. 警告ダイアログに **「開く」** ボタンが表示されない場合は、一度キャンセルしたあと **システム設定 → プライバシーとセキュリティ** の下部にある **「このまま開く」** をクリックします。
-- **方法 2（ターミナルで隔離属性を解除）**:
-  ```sh
-  xattr -dr com.apple.quarantine /Applications/CentoVivo.app
-  open /Applications/CentoVivo.app
-  ```
-
-### コード署名の確認（任意）
+### 署名・公証状態の検証（任意）
 
 ```sh
 codesign --verify --deep --strict --verbose=2 /Applications/CentoVivo.app
-codesign -dvv /Applications/CentoVivo.app
+xcrun stapler validate /Applications/CentoVivo.app
+spctl -a -t exec -vv /Applications/CentoVivo.app
+# source=Notarized Developer ID
+
+spctl -a -t open --context context:primary-signature -vv CentoVivo-1.0.0-arm64.dmg
+# source=Notarized Developer ID
 ```
 
 ---
@@ -93,7 +87,7 @@ codesign -dvv /Applications/CentoVivo.app
 
 お手持ちの地域版・OEM 版・未収録リビジョン等で、既知の SHA-256 カタログに一致しない S-YXG / MU2000 候補ファイルが見つかった場合、CentoVivo は **「未確認の ROM バリエーションを検出」** レポートシートを表示します。
 
-1. シート上で **「レポートをコピー」**（または **GitHub Issue を開く**）をクリックします。
+1. シート上で **「レポートをコピー」**（または **「GitHub Issue で報告」**）をクリックします。
 2. [https://github.com/shunnag/CentoVivo/issues](https://github.com/shunnag/CentoVivo/issues) の **Unrecognized ROM / Variant Report** フォームを開き、コピーした Markdown レポートを貼り付けて送信します。
 3. **プライバシー＆著作権保護保証**:
    - レポートに含まれるのは **ファイル名・バイトサイズ・推定ファミリ／役割・検出理由コード・SHA-256 ハッシュ・先頭 16 バイトの 16 進ヘッダ・`~/` に匿名化された相対パスのみ** です。
@@ -119,14 +113,19 @@ codesign -dvv /Applications/CentoVivo.app
 
 ## 5. DAW プラグイン導入 ＆ 仮想 MIDI ポート
 
-### ワンクリック導入（アプリ内設定から — 推奨）
+`CentoVivo.app` には全 3 形式の DAW プラグインが同梱されており、追加ダウンロードは不要です。
 
-1. `/Applications/CentoVivo.app` を起動し、**設定 (`⌘,`) →「プラグイン」** タブを開きます。
+- **AUv3 (`CentoVivoAU.appex`)**: `CentoVivo.app/Contents/PlugIns/` に内蔵されており、`/Applications/CentoVivo.app` を起動するだけでシステムへ自動的に有効化されます。
+- **AUv2 (`CentoVivo.component`) / VST3 (`CentoVivo.vst3`)**: `CentoVivo.app/Contents/Resources/DAWPlugIns/` に署名済みで内蔵されており、アプリの設定画面から **ワンクリック** で `~/Library/Audio/Plug-Ins/` へ導入・更新できます。
+
+### AUv2 / VST3 のワンクリック導入（アプリ内設定から — 推奨）
+
+1. `/Applications/CentoVivo.app` を起動し、メニューバーの **`CentoVivo → 設定 (`⌘,`) → プラグイン`** を開きます。
 2. **「インストール」**（更新がある場合は **「プラグインを更新」**）をクリックします。
-3. アプリ内蔵の `Contents/Resources/DAWPlugIns/` および `Contents/PlugIns/CentoVivoAU.appex` から、以下が一括導入・登録されます。
-   - **AUv3** (`CentoVivoAU.appex`): `pluginkit` 経由でシステムへ自動登録（App Sandbox 準拠・共有 Vault アクセス対応）
+3. アプリ内蔵バンドルから以下が配置・再登録されます。
    - **AUv2** (`CentoVivo.component`): `~/Library/Audio/Plug-Ins/Components/CentoVivo.component` へ配置
    - **VST3** (`CentoVivo.vst3`): `~/Library/Audio/Plug-Ins/VST3/CentoVivo.vst3` へ配置
+   - **AUv3** (`CentoVivoAU.appex`): `pluginkit` 登録をリフレッシュ（App Sandbox 準拠・共有 Vault アクセス対応）
 
 > **CLI からのワンクリック導入**:
 > ```sh
@@ -164,7 +163,7 @@ pluginkit -m -v -i dev.soba.CentoVivo.AUv3
 
 ## 6. 自動アップデート（Sparkle 2）とプラグイン連動更新
 
-CentoVivo には **Sparkle 2** 自動アップデーターが組み込まれており、公式フィード（`https://github.com/shunnag/CentoVivo/releases/latest/download/appcast.xml`）から Ed25519 電子署名＋Apple コード署名を検証したうえで安全に更新できます。
+CentoVivo には **Sparkle 2（`2.11.1`）** 自動アップデーターが組み込まれており、公式フィード（`https://github.com/shunnag/CentoVivo/releases/latest/download/appcast.xml`）から Ed25519 電子署名＋Apple コード署名を検証したうえで安全に更新できます。
 
 ### アプリのアップデート方法
 
@@ -178,7 +177,7 @@ Sparkle 2 または新しい DMG の上書きドラッグによって `/Applicat
 | プラグイン形式 | 更新タイミング | 仕組み |
 |---|---|---|
 | **AUv3** (`CentoVivoAU.appex`) | **自動更新** | `CentoVivo.app/Contents/PlugIns/` 内に同梱されているため、アプリ本体の置換と同時に最新版へ切り替わります。 |
-| **AUv2** (`CentoVivo.component`) / **VST3** (`CentoVivo.vst3`) | **次回起動時に自動検知 → ワンクリック更新** | `~/Library/Audio/Plug-Ins/` 配下の配置済みプラグインに対し、起動時の内蔵 **プラグインバージョンガード** が `CentoVivoBuildSignature` と実行バイナリの SHA-256 を照合します。旧バージョンを検知するとウィンドウ上部に **「プラグインが古い状態です」** バナーが表示されるため、**「更新」** ボタンのワンクリックで AUv2 / VST3 を最新版へ揃えられます（AUv3 も再登録されます）。 |
+| **AUv2** (`CentoVivo.component`) / **VST3** (`CentoVivo.vst3`) | **次回起動時に自動検知 → ワンクリック更新** | `~/Library/Audio/Plug-Ins/` 配下の配置済みプラグインに対し、起動時の内蔵 **プラグインバージョンガード** が `CentoVivoBuildSignature` と実行バイナリの SHA-256 を照合します。旧バージョンを検知するとウィンドウ上部に **「プラグインが古い状態です」** バナーが表示されるため、**「更新」** ボタン（または **設定 (`⌘,`) → プラグイン**）のワンクリックで AUv2 / VST3 を最新版へ揃えられます（AUv3 も再登録されます）。 |
 
 ---
 
@@ -217,5 +216,5 @@ Sparkle 2 または新しい DMG の上書きドラッグによって `/Applicat
 ### サポート ＆ ライセンス
 
 - **不具合報告・要望・未確認 ROM 報告**: [https://github.com/shunnag/CentoVivo/issues](https://github.com/shunnag/CentoVivo/issues)
-- **利用許諾・免責事項**: [`LICENSE.md`](LICENSE.md)
+- **利用許諾・免責事項**: [`LICENSE.md`](https://github.com/shunnag/CentoVivo/blob/main/LICENSE.md)
 - **サードパーティライセンス・商標表示**: [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)
