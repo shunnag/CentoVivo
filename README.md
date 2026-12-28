@@ -16,7 +16,9 @@
 
 ### 主な特徴
 
-- **スタンドアロン XG ワークステーション (`CentoVivo.app`)**: バックライト XG マスター LCD、リアルタイム 16 パートマトリクス、SMF/RMI プレイヤー、32-bit Float WAV 書き出し、メニューバー常駐モードを搭載。
+- **スタンドアロン XG ワークステーション (`CentoVivo.app`)**: バックライト XG マスター LCD（`MODERN`/`ERA`・`SG2` インジケータ付き）、リアルタイム 16 パートマトリクス、SMF/RMI プレイヤー、32-bit Float WAV 書き出し、メニューバー常駐モードを搭載。
+- **当時再現 (1990s Era) vs 現代 Apple Silicon (Modern DSP) ライブ切替**: 厳密 0-ULP の実機相当パスと、Float64 / ARM NEON 32 タップ Kaiser-Sinc・ZDF-SVF・16ch Hadamard FDN リバーブ・4× オーバーサンプル FX・True-Peak マスタリングを再生中も無クリック切替できます（アプリ・AUv3・AUv2・VST3 共通）。
+- **ネイティブ Zero-CPU MU2000EX ＆ 次世代 CentoVivo SG2 歌唱エンジン**: 自己吸い出し実機 MU2000 / MU2000EX ROM 向けの Zero-CPU ネイティブエンジン（約 60 ms 冷間起動・高再現）に加え、正規 S-YXG100 Plus ユーザー向けに物理声門・6 フォルマント Float64 声道モデルの **CentoVivo SG2 Next-Gen** を搭載（自動 / SG Classic 1998 / SG2 切替可）。S-YXG100 Plus / PLY の単音 VL（`Sxgvlknl.vxd`）にも対応。
 - **全 3 形式の DAW プラグインをアプリに自己完結同梱**:
   - **Audio Unit v3** (`CentoVivoAU.appex` — Logic Pro / GarageBand / MainStage 対応): `CentoVivo.app` を配置して起動するだけで自動的に有効化されます。
   - **Audio Unit v2** (`CentoVivo.component` — `Soba: CentoVivo`) ＆ **VST3** (`CentoVivo.vst3` — ベンダー `soba.dev`、Cubase / Ableton Live / Studio One / Reaper 等対応): `CentoVivo.app` 内に署名済みで同梱されており、**`CentoVivo → 設定 (⌘,) → プラグイン`** からワンクリックで導入・更新できます。
@@ -59,7 +61,9 @@ This repository (`shunnag/CentoVivo`) is the official public distribution hub fo
 
 ### Highlights
 
-- **Standalone XG Workstation (`CentoVivo.app`)**: Backlit XG master LCD, real-time 16-part matrix, SMF/RMI player, 32-bit float WAV offline rendering, and optional Menu Bar resident mode.
+- **Standalone XG Workstation (`CentoVivo.app`)**: Backlit XG master LCD (with live `MODERN`/`ERA` and `SG2` indicators), real-time 16-part matrix, SMF/RMI player, 32-bit float WAV offline rendering, and optional Menu Bar resident mode.
+- **Live Synthesis Architecture Switching (Authentic 1990s Era vs. Apple Silicon Modern)**: Click-free live switching between strict 0-ULP 1990s DSP and Float64/NEON 32-tap Kaiser-Sinc, audio-rate ZDF-SVF, 16-channel Hadamard FDN studio reverb, 4× oversampled FX & True-Peak mastering across Standalone, AUv3, AUv2, and VST3.
+- **Native Zero-CPU MU2000EX & License-Gated CentoVivo SG2 Next-Gen Singing**: Pure native Zero-CPU SWP30 + MEG DSP for self-dumped MU2000 / MU2000EX hardware ROMs (~60 ms cold boot), plus the license-gated **CentoVivo SG2** physical vocal-tract singing engine for verified S-YXG100 Plus owners (Auto / SG Classic 1998 / SG2), and full S-YXG100 Plus/PLY Mono-VL (`Sxgvlknl.vxd`) support.
 - **Self-Contained DAW Plugin Suite**:
   - **Audio Unit v3** (`CentoVivoAU.appex` — Logic Pro, GarageBand, MainStage): Activates automatically from `CentoVivo.app`.
   - **Audio Unit v2** (`CentoVivo.component` — `Soba: CentoVivo`) & **VST3** (`CentoVivo.vst3` — Vendor `soba.dev`, Cubase, Ableton Live, Studio One, Reaper, etc.): Embedded inside `CentoVivo.app` and installed/updated in **1 click** from **`CentoVivo → Settings (⌘,) → Plugins`**.
