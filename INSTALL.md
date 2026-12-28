@@ -33,8 +33,8 @@
 同じフォルダに両ファイルがある場合、ターミナルで改ざん・破損がないか確認できます。
 
 ```sh
-shasum -a 256 -c CentoVivo-1.1.0-arm64.dmg.sha256
-# CentoVivo-1.1.0-arm64.dmg: OK
+shasum -a 256 -c CentoVivo-1.1.1-arm64.dmg.sha256
+# CentoVivo-1.1.1-arm64.dmg: OK
 ```
 
 ### ステップ 2: マウント＆ドラッグ＆ドロップ
@@ -63,7 +63,7 @@ xcrun stapler validate /Applications/CentoVivo.app
 spctl -a -t exec -vv /Applications/CentoVivo.app
 # source=Notarized Developer ID
 
-spctl -a -t open --context context:primary-signature -vv CentoVivo-1.1.0-arm64.dmg
+spctl -a -t open --context context:primary-signature -vv CentoVivo-1.1.1-arm64.dmg
 # source=Notarized Developer ID
 ```
 

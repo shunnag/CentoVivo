@@ -33,8 +33,8 @@ Download `CentoVivo-<version>-arm64.dmg` (and optionally `CentoVivo-<version>-ar
 If both files are in the same folder, verify integrity in Terminal:
 
 ```sh
-shasum -a 256 -c CentoVivo-1.1.0-arm64.dmg.sha256
-# CentoVivo-1.1.0-arm64.dmg: OK
+shasum -a 256 -c CentoVivo-1.1.1-arm64.dmg.sha256
+# CentoVivo-1.1.1-arm64.dmg: OK
 ```
 
 ### Step 2: Mount & Drag to Applications
@@ -63,7 +63,7 @@ xcrun stapler validate /Applications/CentoVivo.app
 spctl -a -t exec -vv /Applications/CentoVivo.app
 # source=Notarized Developer ID
 
-spctl -a -t open --context context:primary-signature -vv CentoVivo-1.1.0-arm64.dmg
+spctl -a -t open --context context:primary-signature -vv CentoVivo-1.1.1-arm64.dmg
 # source=Notarized Developer ID
 ```
 
