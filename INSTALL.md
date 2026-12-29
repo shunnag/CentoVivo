@@ -33,8 +33,8 @@
 同じフォルダに両ファイルがある場合、ターミナルで改ざん・破損がないか確認できます。
 
 ```sh
-shasum -a 256 -c CentoVivo-1.1.1-arm64.dmg.sha256
-# CentoVivo-1.1.1-arm64.dmg: OK
+shasum -a 256 -c CentoVivo-1.2.0-arm64.dmg.sha256
+# CentoVivo-1.2.0-arm64.dmg: OK
 ```
 
 ### ステップ 2: マウント＆ドラッグ＆ドロップ
@@ -63,7 +63,7 @@ xcrun stapler validate /Applications/CentoVivo.app
 spctl -a -t exec -vv /Applications/CentoVivo.app
 # source=Notarized Developer ID
 
-spctl -a -t open --context context:primary-signature -vv CentoVivo-1.1.1-arm64.dmg
+spctl -a -t open --context context:primary-signature -vv CentoVivo-1.2.0-arm64.dmg
 # source=Notarized Developer ID
 ```
 
@@ -82,7 +82,7 @@ spctl -a -t open --context context:primary-signature -vv CentoVivo-1.1.1-arm64.d
 3. **自動検証・プロファイル解放**
    - **自動検証・プロファイル解放**: SHA-256 による整合性検証と品質ランキングを経て、利用可能なプロファイル（最大 10 プロファイル：`CentoVivo Ultimate XG`、`MU2000 EX + VL/SG`、`究極ハイブリッド`、`S-YXG100PVL`、`S-YXG100plus`、`S-YXG2006LE`、`S-YXG50 VSTi`、`S-YXG50 WDM`、`S-YXG70`、`S-YG20`）が自動解放されます。MU2000 / MU2000EX は Zero-CPU ネイティブエンジンで高速動作し、S-YXG100 Plus / PLY の単音 VL（`Sxgvlknl.vxd`）も自動稼働します。
    - **合成アーキテクチャ ＆ SG2 歌唱エンジン切替**: **設定 (`⌘,`) → オーディオ**（および LCD 上部ピル / DAW プラグイン）から **当時再現 (1990s)** と **現代 Apple Silicon (Modern)** を無クリック切替でき、正規 S-YXG100 Plus 導入済み環境では **SG 歌唱エンジン**（自動 / SG Classic 1998 / SG2 Next-Gen）を選択できます。
-   - **Ultimate 有効化時の内蔵デモ曲自動読み込み**: `CentoVivo Ultimate XG` または `究極ハイブリッド` が解放されると、アプリ同梱のパブリックドメイン・オリジナル 64 パートデモ曲 **「主よ、人の望みの喜びよ (BWV 147)」**（表示言語に応じて日本語歌唱 `JP` またはドイツ語歌唱 `DE`）が自動で読み込まれ、Space キーですぐに試聴できます。
+   - **Ultimate 有効化時の内蔵 64 パートデモ曲全 12 曲の自動配置＆自動読み込み**: `CentoVivo Ultimate XG` または `究極ハイブリッド` が解放されると、アプリ同梱のパブリックドメイン・オリジナル 64 パート名曲全 12 曲（**「主よ、人の望みの喜びよ (BWV 147)」** JP / DE、*アメイジング・グレイス*、シューベルト *アヴェ・マリア* D. 839、*南部俵積み唄*、*さくらさくら* 1888 原典、*荒城の月* 全 4 番、*仰げば尊し*、*蛍の光*、*故郷*、*浜辺の歌*、*春の小川* 1912 文語体原詞）が起動時に SHA-256 照合で最新配置され、表示言語に応じた BWV 147 が自動で読み込まれます（Space キーですぐに試聴可能）。
 
 ### 未確認 ROM / バリエーションの報告ワークフロー（プライバシー保護）
 

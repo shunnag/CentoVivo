@@ -216,11 +216,24 @@ the following restrictions:
 
 ---
 
-## 4. Bundled Public-Domain Demo Composition
+## 4. Bundled Public-Domain Demo Compositions (12 Original 64-Part Arrangements)
 
-- **Files**: `CentoVivo_BWV147_JesuJoy_64Part_JP.mid` and `CentoVivo_BWV147_JesuJoy_64Part_DE.mid` (bundled exclusively inside `CentoVivo.app/Contents/Resources/BuiltInDemos/`).
-- **Composition**: Johann Sebastian Bach, *Herz und Mund und Tat und Leben*, BWV 147, Movement 10 (*Jesu, Joy of Man's Desiring* / 「主よ、人の望みの喜びよ」), 1723 — Public Domain.
-- **Arrangement**: Original 64-part XG / Poly-VL / Multi-SG arrangement created specifically for CentoVivo. No copyrighted Yamaha sample MIDI files are bundled.
+All 12 built-in demo MIDI files are bundled exclusively inside `CentoVivo.app/Contents/Resources/BuiltInDemos/` (0 `.mid` files are included in `CentoVivoAU.appex`, `CentoVivo.component`, or `CentoVivo.vst3`). Every underlying melody and lyric text is verified **100% Public Domain worldwide** (including Japan 70pma, US, and EU), and every 64-part XG / Poly-VL / Multi-SG arrangement was created originally for CentoVivo. **No copyrighted Yamaha sample MIDI files are bundled.**
+
+| # | Bundled File | Work Title | Composer / Lyricist & Public-Domain Provenance |
+|---:|---|---|---|
+| **—** | `CentoVivo_BWV147_JesuJoy_64Part_JP.mid` | *Jesu, Joy of Man's Desiring* (BWV 147, Mvt. 10) — JP | Johann Sebastian Bach (1723; d. 1750) / Martin Jahn (1661; d. 1682) & original PD-compatible Japanese choral text — Public Domain. |
+| **—** | `CentoVivo_BWV147_JesuJoy_64Part_DE.mid` | *Jesu, Joy of Man's Desiring* (BWV 147, Mvt. 10) — DE | Johann Sebastian Bach (1723; d. 1750) / Martin Jahn (1661; d. 1682, German *Wohl mir, daß ich Jesum habe*) — Public Domain. |
+| **01** | `CentoVivo_01_AmazingGrace_64Part.mid` | *Amazing Grace* (*New Britain*) | Traditional / William Walker (*Southern Harmony*, 1835; d. 1875); lyrics by John Newton (1779; d. 1807) + traditional PD verse 4 (1790/1829) — Public Domain. |
+| **02** | `CentoVivo_02_AveMaria_64Part.mid` | *Ave Maria* (D. 839, Op. 52 No. 6) | Franz Schubert (1825; d. 1828); traditional medieval Ecclesiastical Latin prayer (*Ave Maria*) — Public Domain. |
+| **03** | `CentoVivo_03_NanbuTawarazumiUta_64Part.mid` | *Nanbu Tawarazumi-uta* (南部俵積み唄) | Traditional Aomori / Nanbu *kadozuke-uta* folk song (Edo–Meiji oral tradition, author unknown) — Public Domain. |
+| **04** | `CentoVivo_04_Sakura_64Part.mid` | *Sakura Sakura* (さくら) | Traditional Edo-period koto piece & **strictly the 1888 Edo/Meiji Urtext** (*Sōkyoku-shū*, 「さくら さくら やよいの そらは … みにゆかん」; *not* the 1941 wartime revision) — Public Domain. |
+| **05** | `CentoVivo_05_KojoNoTsuki_64Part.mid` | *Kōjō no Tsuki* (荒城の月) | Music by Rentarō Taki (1901; d. 1903); original 1901 lyrics by Bansui Doi (1901; d. 1952, 70pma expired) — Public Domain. |
+| **06** | `CentoVivo_06_AogebaTotoshi_64Part.mid` | *Aogeba Tōtoshi* (仰げば尊し) | Melody attributed to "H. N. D." (*Song for the Close of School*, *The Song Echo*, 1871); lyrics by Ministry of Education Music Committee (*Shōgaku Shōka-shū* Vol. 3, 1884) — Public Domain. |
+| **07** | `CentoVivo_07_HotaruNoHikari_64Part.mid` | *Hotaru no Hikari* (蛍の光) | Traditional Scottish air (*Auld Lang Syne*, 18th c.); lyrics by Chikai Inagaki (*Shōgaku Shōka-shū* Vol. 1, 1881; d. 1913) — Public Domain. |
+| **08** | `CentoVivo_08_Furusato_64Part.mid` | *Furusato* (故郷) | Music by Teiichi Okano (1914; d. 1941); lyrics by Tatsuyuki Takano (*Jinjō Shōgaku Shōka* Vol. 6, 1914; d. 1947) — Public Domain. |
+| **09** | `CentoVivo_09_HamabeNoUta_64Part.mid` | *Hamabe no Uta* (浜辺の歌) | Music by Tamezō Narita (1916; d. 1945); lyrics by Kokei Hayashi (*Ongaku*, 1913; d. 1947) — Public Domain. |
+| **10** | `CentoVivo_10_HaruNoOgawa_64Part.mid` | *Haru no Ogawa* (春の小川) | Music by Teiichi Okano (1912; d. 1941); **strictly the 1912 original Tatsuyuki Takano (*bungotai*) PD lyrics** (*Jinjō Shōgaku Shōka* Vol. 4, 1912; d. 1947 — 「さらさら ながる … ささやく ごとく」; *not* the post-1942 Ryūha Hayashi revision) — Public Domain. |
 
 ---
 

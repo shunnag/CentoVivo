@@ -33,8 +33,8 @@ Download `CentoVivo-<version>-arm64.dmg` (and optionally `CentoVivo-<version>-ar
 If both files are in the same folder, verify integrity in Terminal:
 
 ```sh
-shasum -a 256 -c CentoVivo-1.1.1-arm64.dmg.sha256
-# CentoVivo-1.1.1-arm64.dmg: OK
+shasum -a 256 -c CentoVivo-1.2.0-arm64.dmg.sha256
+# CentoVivo-1.2.0-arm64.dmg: OK
 ```
 
 ### Step 2: Mount & Drag to Applications
@@ -63,7 +63,7 @@ xcrun stapler validate /Applications/CentoVivo.app
 spctl -a -t exec -vv /Applications/CentoVivo.app
 # source=Notarized Developer ID
 
-spctl -a -t open --context context:primary-signature -vv CentoVivo-1.1.1-arm64.dmg
+spctl -a -t open --context context:primary-signature -vv CentoVivo-1.2.0-arm64.dmg
 # source=Notarized Developer ID
 ```
 
@@ -82,7 +82,7 @@ When no sound assets have been imported yet, CentoVivo opens on the **Welcome to
 3. **Automatic Verification & Profile Unlock**
    - CentoVivo verifies every asset via SHA-256 and automatically unlocks all matching synth profiles (up to 10 profiles: `CentoVivo Ultimate XG`, `MU2000 EX + VL/SG`, `Ultimate Hybrid`, `S-YXG100PVL`, `S-YXG100plus`, `S-YXG2006LE`, `S-YXG50 VSTi`, `S-YXG50 WDM`, `S-YXG70`, and `S-YG20`). MU2000 / MU2000EX runs on the pure native Zero-CPU engine, and S-YXG100 Plus/PLY Mono-VL (`Sxgvlknl.vxd`) activates automatically.
    - **Synthesis Architecture & SG2 Singing Engine**: Switch live and click-free between **Authentic Era (1990s)** (0-ULP) and **Apple Silicon Modern** in **Settings (`⌘,`) → Audio**, the LCD header pill, or DAW plugin parameters. Verified S-YXG100 Plus owners can also choose between **Auto**, **SG Classic (1998)**, and **SG2 Next-Gen**.
-   - **Automatic BWV 147 Demo Preload (Ultimate profiles)**: When `CentoVivo Ultimate XG` or `Ultimate Hybrid` unlocks, CentoVivo automatically preloads the bundled public-domain 64-part arrangement of ***Jesu, Joy of Man's Desiring (BWV 147)*** (Japanese vocal `JP` or German vocal `DE` matching your display language) — press `Space` to play immediately.
+   - **Automatic 12-Song Built-in 64-Part Demo Refresh & Preload (Ultimate profiles)**: When `CentoVivo Ultimate XG` or `Ultimate Hybrid` unlocks, CentoVivo automatically exports and SHA-256 refreshes all 12 bundled public-domain 64-part arrangements (***Jesu, Joy of Man's Desiring (BWV 147)*** JP & DE, *Amazing Grace*, Schubert *Ave Maria* D. 839, *Nanbu Tawarazumi-uta*, *Sakura* 1888 Urtext, *Kojo no Tsuki* complete 4 verses, *Aogeba Totoshi*, *Hotaru no Hikari*, *Furusato*, *Hamabe no Uta*, and *Haru no Ogawa* 1912 *bungotai*) and preloads BWV 147 matching your display language — press `Space` to play immediately.
 
 ### Unrecognized ROM / Variant Report Workflow (Privacy-Safe)
 
