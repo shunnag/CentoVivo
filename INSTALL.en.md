@@ -33,8 +33,8 @@ Download `CentoVivo-<version>-arm64.dmg` (and optionally `CentoVivo-<version>-ar
 If both files are in the same folder, verify integrity in Terminal:
 
 ```sh
-shasum -a 256 -c CentoVivo-1.2.0-arm64.dmg.sha256
-# CentoVivo-1.2.0-arm64.dmg: OK
+shasum -a 256 -c CentoVivo-1.3.0-arm64.dmg.sha256
+# CentoVivo-1.3.0-arm64.dmg: OK
 ```
 
 ### Step 2: Mount & Drag to Applications
@@ -63,7 +63,7 @@ xcrun stapler validate /Applications/CentoVivo.app
 spctl -a -t exec -vv /Applications/CentoVivo.app
 # source=Notarized Developer ID
 
-spctl -a -t open --context context:primary-signature -vv CentoVivo-1.2.0-arm64.dmg
+spctl -a -t open --context context:primary-signature -vv CentoVivo-1.3.0-arm64.dmg
 # source=Notarized Developer ID
 ```
 
@@ -76,11 +76,13 @@ When no sound assets have been imported yet, CentoVivo opens on the **Welcome to
 1. **Drop or Choose Your Sound Source Folder (`⌘I`)**
    - Drag and drop a folder (or click **Choose Folder…**) containing any combination of:
      - **Yamaha S-YXG installers / files**: `.exe`, `.cab`, `data1.hdr` + `.cab`, `.z`, `.iso`, `.zip`, `.tbl`, `.vxd`, `.dll`, `.sys` (subfolders and nested archives are scanned automatically)
-     - **Self-dumped MU2000 / MU2000EX hardware ROMs**: `mu2000_flash.bin` (or `IC24` + `IC25`) and `IC49` / `IC50` / `IC53` / `IC54` (32 MB wave ROMs)
+     - **Self-dumped MU2000 / MU2000EX hardware ROMs**: `mu2000_flash.bin` (or Stock `IC24` + `IC25`, or Yamaha's official **MU2000 EX R1 (Ver 2.01)** updater `mu2r1_uw.zip` / `mu2r1_sw.zip` / `.ydl`) **plus all 4 self-dumped 32 MB hardware Wave ROMs** (`IC49` / `IC50` / `IC53` / `IC54`: `xv364a0.ic49`, `xv365a0.ic50`, `xw848a0.ic53`, `xw849a0.ic54`)
+       - **Safe MU2000EX v2.01 Upgrade Without Flashing Hardware**: Stock MU2000 owners can reconstruct the bit-exact 4 MB EX v2.01 Program Flash ROM locally from the official EX R1 updater without risking hardware flash failure — supporting all-in-one import (4 Wave ROMs + updater), two-step import in either order (Stock v1.01 → updater, or updater → 4 Wave ROMs), and `part2`-only `.ydl` combined with Stock `IC24/IC25`.
+       - **Hardware Wave ROM Requirement**: The updater contains Program Flash only (0 Wave ROM bytes) and never unlocks MU2000EX on its own; all 4 self-dumped 32 MB Wave ROMs (`IC49/50/53/54`) and explicit self-dump consent remain strictly required. Non-MU2000 / non-v2.01 `.ydl` files (such as MU1000 / MU128 / EX v2.00) are cleanly rejected.
 2. **Confirm Ownership & Terms**
    - Review and check the required ownership confirmations shown for the detected files (licensed S-YXG user confirmation, self-dumped MU2000 hardware confirmation, and unofficial / no-warranty acknowledgement), then click **Start Import**.
 3. **Automatic Verification & Profile Unlock**
-   - CentoVivo verifies every asset via SHA-256 and automatically unlocks all matching synth profiles (up to 10 profiles: `CentoVivo Ultimate XG`, `MU2000 EX + VL/SG`, `Ultimate Hybrid`, `S-YXG100PVL`, `S-YXG100plus`, `S-YXG2006LE`, `S-YXG50 VSTi`, `S-YXG50 WDM`, `S-YXG70`, and `S-YG20`). MU2000 / MU2000EX runs on the pure native Zero-CPU engine, and S-YXG100 Plus/PLY Mono-VL (`Sxgvlknl.vxd`) activates automatically.
+   - CentoVivo verifies every asset via SHA-256 and automatically unlocks all matching synth profiles (up to 10 profiles: `CentoVivo Ultimate XG`, `MU2000 EX + VL/SG`, `Ultimate Hybrid`, `S-YXG100PVL`, `S-YXG100plus`, `S-YXG2006LE`, `S-YXG50 VSTi`, `S-YXG50 WDM`, `S-YXG70`, and `S-YG20`). MU2000 / MU2000EX runs on the pure native Zero-CPU engine with all 158 SWP30B MEG effects, complete XG / MU Basic / GM1 / GM2 / GS (TG300B) / C/M mode switching, QS300 User Voices, and XG / Roland LCD letter & 16×16 bitmap display, and S-YXG100 Plus/PLY Mono-VL (`Sxgvlknl.vxd`) activates automatically.
    - **Synthesis Architecture & SG2 Singing Engine**: Switch live and click-free between **Authentic Era (1990s)** (0-ULP) and **Apple Silicon Modern** in **Settings (`⌘,`) → Audio**, the LCD header pill, or DAW plugin parameters. Verified S-YXG100 Plus owners can also choose between **Auto**, **SG Classic (1998)**, and **SG2 Next-Gen**.
    - **Automatic 12-Song Built-in 64-Part Demo Refresh & Preload (Ultimate profiles)**: When `CentoVivo Ultimate XG` or `Ultimate Hybrid` unlocks, CentoVivo automatically exports and SHA-256 refreshes all 12 bundled public-domain 64-part arrangements (***Jesu, Joy of Man's Desiring (BWV 147)*** JP & DE, *Amazing Grace*, Schubert *Ave Maria* D. 839, *Nanbu Tawarazumi-uta*, *Sakura* 1888 Urtext, *Kojo no Tsuki* complete 4 verses, *Aogeba Totoshi*, *Hotaru no Hikari*, *Furusato*, *Hamabe no Uta*, and *Haru no Ogawa* 1912 *bungotai*) and preloads BWV 147 matching your display language — press `Space` to play immediately.
 

@@ -33,8 +33,8 @@
 同じフォルダに両ファイルがある場合、ターミナルで改ざん・破損がないか確認できます。
 
 ```sh
-shasum -a 256 -c CentoVivo-1.2.0-arm64.dmg.sha256
-# CentoVivo-1.2.0-arm64.dmg: OK
+shasum -a 256 -c CentoVivo-1.3.0-arm64.dmg.sha256
+# CentoVivo-1.3.0-arm64.dmg: OK
 ```
 
 ### ステップ 2: マウント＆ドラッグ＆ドロップ
@@ -63,7 +63,7 @@ xcrun stapler validate /Applications/CentoVivo.app
 spctl -a -t exec -vv /Applications/CentoVivo.app
 # source=Notarized Developer ID
 
-spctl -a -t open --context context:primary-signature -vv CentoVivo-1.2.0-arm64.dmg
+spctl -a -t open --context context:primary-signature -vv CentoVivo-1.3.0-arm64.dmg
 # source=Notarized Developer ID
 ```
 
@@ -76,11 +76,13 @@ spctl -a -t open --context context:primary-signature -vv CentoVivo-1.2.0-arm64.d
 1. **音源フォルダをドロップまたは選択 (`⌘I`)**
    - お手持ちの以下のファイルを含む親フォルダをそのままドラッグ＆ドロップ（または **「フォルダを選択…」**）してください。サブフォルダや圧縮アーカイブ内も再帰的に自動探索されます。
      - **Yamaha S-YXG シリーズ**: `.exe` / `.cab` / `data1.hdr`＋`.cab` / `.z` / `.iso` / `.zip` / `.tbl` / `.vxd` / `.dll` / `.sys`
-     - **実機吸い出し MU2000 / MU2000EX ROM**: `mu2000_flash.bin`（または `IC24`＋`IC25`）および `IC49` / `IC50` / `IC53` / `IC54`（32 MB 波形 ROM）
+     - **実機吸い出し MU2000 / MU2000EX ROM**: `mu2000_flash.bin`（または Stock `IC24`＋`IC25`、あるいはヤマハ公式 **MU2000 EX R1 (Ver 2.01)** アップデータ `mu2r1_uw.zip` / `mu2r1_sw.zip` / `.ydl`）および **所有実機から自己吸い出しした 32 MB 波形 ROM 4 ファイル**（`IC49` / `IC50` / `IC53` / `IC54`: `xv364a0.ic49`, `xv365a0.ic50`, `xw848a0.ic53`, `xw849a0.ic54`）
+       - **実機を書き換えずに MU2000EX v2.01 を安全に解放**: Stock MU2000 実機オーナーは、実機フラッシュ書き換えによる故障リスクを負うことなく、自己吸い出し済み 32 MB 波形 ROM 4 ファイル＋公式 EX R1 アップデータ（一括導入・Stock v1.01 導入後の追加ドロップ・アップデータ先行導入後の波形 ROM 追加・または `part2` `.ydl`＋Stock `IC24/IC25` のいずれの順序にも対応）から EX v2.01 プログラム ROM をビット完全一致で復元できます。
+       - **実機波形 ROM 必須ポリシー**: アップデータ単体では波形データを含まないため、MU2000EX 音源はアンロックされません（必ず所有実機から自己吸い出しした 32 MB 波形 ROM 4 ファイルおよび自己吸い出し同意が必要です）。MU1000 / MU128 / EX v2.00 等の非対応 `.ydl` は安全に拒否されます。
 2. **所有・利用確認シートに同意**
    - 検出された音源種別に応じて確認項目が表示されます（S-YXG 正規ユーザー確認／所有実機 MU2000 からの自己吸い出し確認／Yamaha 非公式・無保証確認）。すべて確認のうえ **「インポート開始」** をクリックします。
 3. **自動検証・プロファイル解放**
-   - **自動検証・プロファイル解放**: SHA-256 による整合性検証と品質ランキングを経て、利用可能なプロファイル（最大 10 プロファイル：`CentoVivo Ultimate XG`、`MU2000 EX + VL/SG`、`究極ハイブリッド`、`S-YXG100PVL`、`S-YXG100plus`、`S-YXG2006LE`、`S-YXG50 VSTi`、`S-YXG50 WDM`、`S-YXG70`、`S-YG20`）が自動解放されます。MU2000 / MU2000EX は Zero-CPU ネイティブエンジンで高速動作し、S-YXG100 Plus / PLY の単音 VL（`Sxgvlknl.vxd`）も自動稼働します。
+   - **自動検証・プロファイル解放**: SHA-256 による整合性検証と品質ランキングを経て、利用可能なプロファイル（最大 10 プロファイル：`CentoVivo Ultimate XG`、`MU2000 EX + VL/SG`、`究極ハイブリッド`、`S-YXG100PVL`、`S-YXG100plus`、`S-YXG2006LE`、`S-YXG50 VSTi`、`S-YXG50 WDM`、`S-YXG70`、`S-YG20`）が自動解放されます。MU2000 / MU2000EX は全 158 種 SWP30B MEG エフェクト・XG / MU Basic / GM1 / GM2 / GS (TG300B) / C/M モード切替・QS300 ユーザーボイス・LCD テキスト＆16×16 ビットマップ表示を備えた Zero-CPU ネイティブエンジンで高速動作し、S-YXG100 Plus / PLY の単音 VL（`Sxgvlknl.vxd`）も自動稼働します。
    - **合成アーキテクチャ ＆ SG2 歌唱エンジン切替**: **設定 (`⌘,`) → オーディオ**（および LCD 上部ピル / DAW プラグイン）から **当時再現 (1990s)** と **現代 Apple Silicon (Modern)** を無クリック切替でき、正規 S-YXG100 Plus 導入済み環境では **SG 歌唱エンジン**（自動 / SG Classic 1998 / SG2 Next-Gen）を選択できます。
    - **Ultimate 有効化時の内蔵 64 パートデモ曲全 12 曲の自動配置＆自動読み込み**: `CentoVivo Ultimate XG` または `究極ハイブリッド` が解放されると、アプリ同梱のパブリックドメイン・オリジナル 64 パート名曲全 12 曲（**「主よ、人の望みの喜びよ (BWV 147)」** JP / DE、*アメイジング・グレイス*、シューベルト *アヴェ・マリア* D. 839、*南部俵積み唄*、*さくらさくら* 1888 原典、*荒城の月* 全 4 番、*仰げば尊し*、*蛍の光*、*故郷*、*浜辺の歌*、*春の小川* 1912 文語体原詞）が起動時に SHA-256 照合で最新配置され、表示言語に応じた BWV 147 が自動で読み込まれます（Space キーですぐに試聴可能）。
 
